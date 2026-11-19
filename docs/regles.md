@@ -1,3 +1,3 @@
 # Regles de reservation
 
-Une ressource est reservee sur un creneau deja pris.
+Une double reservation est interdite sur la meme ressource au meme moment.
