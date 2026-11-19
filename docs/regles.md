@@ -1,3 +1,3 @@
 # Regles de reservation
 
-Une ressource est reservee sur un creneau deja pris.
+Une ressource est reservee sur un creneau identique deja pris.
