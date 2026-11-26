@@ -99,3 +99,61 @@ git commit -m "docs: prépare la version de démonstration"
 ```
 
 Un commit regroupe une intention. Si les changements portent deux intentions distinctes, les sélectionner séparément et créer deux commits.
+
+## Étape 7 — Synchroniser la branche avant la PR
+
+Récupérer les références distantes, examiner l’historique, puis intégrer `main` avec `merge` pour rendre l’intégration visible :
+
+```bash
+git fetch origin
+git log --oneline --graph --decorate --all
+git merge origin/main
+```
+
+Cette méthode suit la convention de l’exercice et permet de rencontrer les commits déjà partagés.
+
+### Résultat de la synchronisation
+
+- `git fetch origin` a actualisé les références distantes.
+- Le graphe montrait `origin/main` sur `dd2b5f6` (`docs: ajout des diagrammes UML`).
+- Ce commit était déjà un ancêtre de la branche `agent/issue-XX-version-demo`.
+- `git merge origin/main` a répondu `Already up to date` ; aucun commit de fusion n’a été créé, car `main` ne contenait pas de nouveaux commits à intégrer.
+
+## Étape 8 — Résoudre un conflit comme une décision
+
+Commencer par repérer les fichiers en conflit, puis lire leur contenu et le contexte des deux versions. Modifier chaque fichier pour exprimer une décision cohérente avec les règles du projet ; ne pas conserver automatiquement les deux propositions.
+
+```bash
+git status
+# Lire le fichier en conflit et modifier son contenu final.
+git diff
+git diff --check
+git add <fichier>
+git diff --staged
+git commit -m "docs: resout le conflit selon la regle du projet"
+```
+
+Le marqueur « garder les deux » n’est pas une règle de résolution. Choisir, reformuler ou combiner les propositions uniquement si le résultat final est compréhensible et correct pour le projet. Retirer tous les marqueurs de conflit avant d’ajouter le fichier.
+
+### Résultat de la vérification
+
+- `git status` ne signalait aucun conflit actif ; seul ce document était modifié depuis l’étape 7.
+- Aucun fichier de conflit n’était donc à résoudre dans le dépôt. La procédure est documentée sans fabriquer de conflit ni modifier un autre fichier.
+
+## Étape 9 — Pousser la branche et ouvrir la pull request
+
+Vérifier une dernière fois les changements et l’état du dépôt, puis pousser la branche courante :
+
+```bash
+git status
+git diff --check
+git push -u origin HEAD
+```
+
+Sur GitHub, ouvrir une pull request de la branche `agent/issue-XX-version-demo` vers `main`. Décrire le besoin, les changements retenus et les vérifications effectuées. Indiquer aussi explicitement les changements examinés mais refusés, avec la raison du refus ; ne pas laisser croire qu’ils font partie de la livraison.
+
+L’auteur de la pull request ne s’auto-approuve pas. Un autre membre de l’équipe la relit et vérifie notamment que la description précise les changements refusés avant de l’approuver.
+
+### Résultat de la vérification
+
+- À compléter après le push et l’ouverture de la pull request : noter son numéro ou son URL et le reviewer désigné.
